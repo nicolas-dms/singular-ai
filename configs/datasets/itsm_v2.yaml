@@ -1,0 +1,20 @@
+# Benchmark texte : affectation de tickets ITSM bilingues (corpus synthétique durci).
+# Préparation : singularai prepare-data itsm_v2  (génération locale, quelques secondes)
+id: itsm_v2
+modality: text
+task: Affecter un ticket (titre + description, français ou anglais) à un groupe de support
+seed: 20261216
+source:
+  name: Corpus synthétique SingularAI, taxonomie itsm_v2
+  taxonomy: data/taxonomies/itsm_v2.yaml
+  license: Données fictives générées par le projet ; aucune donnée réelle
+generation: {incidents_per_family: 12, variants_per_language: 2}
+split: {train: 0.6, validation: 0.2, test: 0.2}
+partition:
+  unit: incident (traductions et paraphrases regroupées)
+  novel_families: une famille de scénarios entière par groupe réservée à la validation, une au test
+  report: Macro-F1 par langue sur la partition entière, puis séparément sur les familles nouvelles (meta.novel)
+# Le corpus est petit : la recherche utilise les partitions entières.
+search_subsets:
+  search_train: {per_class: null}
+  search_validation: {per_class: null}

@@ -103,6 +103,9 @@ Il génère le corpus synthétique (`data/generated/`, manifeste dans `data/mani
 | `report.md` | Rapport comparatif répondant aux trois questions ci-dessus |
 
 `singularai check-contract configs/itsm_pi5.yaml` affiche les contraintes déduites d'un contrat.
+
+Les jeux de données des trois benchmarks de recherche d'architecture (texte, audio, vision) se
+préparent avec `singularai prepare-data all` ; voir [`data/README.md`](data/README.md).
 Hors Raspberry Pi 5, le rapport se déclare « essai de protocole » et ne valide pas le contrat.
 
 ## Architecture envisagée

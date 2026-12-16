@@ -1,0 +1,30 @@
+# Benchmark vision : classification d'images de documents (corpus synthétique).
+# Préparation : singularai prepare-data docimg_v1  (génération locale, quelques minutes)
+id: docimg_v1
+modality: vision
+task: Reconnaître le type d'un document numérisé parmi 8 classes proches deux à deux
+seed: 20261216
+source:
+  name: Générateur de pages SingularAI docimg_v1
+  license: Pages fictives générées par le projet ; aucune donnée réelle
+  why_not_public: >-
+    RVL-CDIP et Tobacco-3482 n'ont pas de licence explicite et contiennent des données
+    personnelles réelles (archives du tabac) ; droits de diffusion non établis.
+image_size: 128
+generation:
+  families_per_class: 10      # familles de mise en page par classe
+  validation_families: 2      # réservées à la validation
+  test_families: 2            # réservées au test (mises en page jamais vues)
+  pages_per_family: {train: 120, validation: 120, test: 120}
+partition:
+  unit: famille de mise en page (classe/famille)
+degradation:
+  max_rotation: 3.0
+  max_crop: 0.06
+  max_blur: 1.4
+  max_noise: 14.0
+  stamp_probability: 0.35
+  binarize_probability: 0.15
+search_subsets:
+  search_train: {per_class: 300}
+  search_validation: {per_class: 120}

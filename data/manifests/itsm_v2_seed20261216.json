@@ -1,0 +1,88 @@
+{
+  "files_sha256": {
+    "test": "6d37746e7b6dcd19e66e3ae5330fb07eec17419d8f8f508a0db421ebc8e7cefe",
+    "train": "9c54c1db15f0dbef8485514ffe8b2068ce1538406fe9c24f23c5800b4e0e9a26",
+    "validation": "490155c96102e910f51630272e23201f3fad8d2143afd28da545841a051a9d95"
+  },
+  "novel_families": {
+    "test": [
+      "access/5",
+      "hardware/6",
+      "messaging/2",
+      "network/2",
+      "security/3",
+      "software/6"
+    ],
+    "validation": [
+      "access/1",
+      "hardware/5",
+      "messaging/0",
+      "network/3",
+      "security/1",
+      "software/2"
+    ]
+  },
+  "params": {
+    "incidents_per_family": 12,
+    "ratios": {
+      "test": 0.2,
+      "train": 0.6,
+      "validation": 0.2
+    },
+    "variants_per_language": 2
+  },
+  "partition_unit": "incident (traductions et paraphrases regroupées) ; en plus, des familles de scénarios entières sont réservées à la validation et au test (voir novel_families)",
+  "seed": 20261216,
+  "splits": {
+    "test": {
+      "by_label": {
+        "access": 96,
+        "hardware": 96,
+        "messaging": 96,
+        "network": 96,
+        "security": 76,
+        "software": 96
+      },
+      "by_language": {
+        "en": 278,
+        "fr": 278
+      },
+      "incidents": 139,
+      "total": 556
+    },
+    "train": {
+      "by_label": {
+        "access": 144,
+        "hardware": 144,
+        "messaging": 144,
+        "network": 144,
+        "security": 88,
+        "software": 144
+      },
+      "by_language": {
+        "en": 404,
+        "fr": 404
+      },
+      "incidents": 202,
+      "total": 808
+    },
+    "validation": {
+      "by_label": {
+        "access": 96,
+        "hardware": 96,
+        "messaging": 96,
+        "network": 96,
+        "security": 76,
+        "software": 96
+      },
+      "by_language": {
+        "en": 278,
+        "fr": 278
+      },
+      "incidents": 139,
+      "total": 556
+    }
+  },
+  "taxonomy": "data/taxonomies/itsm_v2.yaml",
+  "taxonomy_sha256": "84d091bf64b41709bc86a777e1f631b57c991cb8bab7423c3f8b7c16ebc7ab06"
+}

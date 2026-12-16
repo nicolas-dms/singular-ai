@@ -1,0 +1,135 @@
+{
+  "by_language": {
+    "test": {
+      "en": 278,
+      "fr": 278
+    },
+    "train": {
+      "en": 404,
+      "fr": 404
+    },
+    "validation": {
+      "en": 278,
+      "fr": 278
+    }
+  },
+  "family_overlap": {
+    "test_novel_in_train": 0,
+    "validation_novel_in_train": 0
+  },
+  "files_sha256": {
+    "subsets.json": "f23ced0dd9f50dae427dce6b5edc967637e7f44beff15e5c67f158bcbc1f0bcf",
+    "test.jsonl": "95da593d68608f761d02d8a931d838417ea67b8a8b9db901bcc9a9125923d6e5",
+    "test.meta.jsonl": "8c88213e9edcd25137a58fb571aac0c1540165f41f118e6ce382ccbeffea8357",
+    "test.y.npy": "9c850e947898692c8b826fc5da99e6e7c5b4d3335007010432eb08d17130cac0",
+    "train.jsonl": "2c51fb340432740bd7f2bfd5c527c892d1d84305521a4533cbd129f11674753b",
+    "train.meta.jsonl": "f896ab52f10a5bf8c03a3cfba24f1803747e5dee3cc49b51d4aef890d38b73f6",
+    "train.y.npy": "755f6924bdf47403dd7b3541727328bc6f91171005b598946fa78dba793905a9",
+    "validation.jsonl": "ed54392b0fbac1831ea2158cd4ce6f1aed8e8f6bfae0b12e126940e6b225f2df",
+    "validation.meta.jsonl": "01a4cac21f049570c92297516d66403fe676f265e20ce1a72edd5966d1035986",
+    "validation.y.npy": "9c850e947898692c8b826fc5da99e6e7c5b4d3335007010432eb08d17130cac0"
+  },
+  "id": "itsm_v2",
+  "id_overlap_between_splits": {
+    "train/test": 0,
+    "train/validation": 0,
+    "validation/test": 0
+  },
+  "labels": [
+    "access",
+    "hardware",
+    "messaging",
+    "network",
+    "security",
+    "software"
+  ],
+  "modality": "text",
+  "novel_families": {
+    "test": [
+      "access/5",
+      "hardware/6",
+      "messaging/2",
+      "network/2",
+      "security/3",
+      "software/6"
+    ],
+    "validation": [
+      "access/1",
+      "hardware/5",
+      "messaging/0",
+      "network/3",
+      "security/1",
+      "software/2"
+    ]
+  },
+  "partition": {
+    "novel_families": "une famille de scénarios entière par groupe réservée à la validation, une au test",
+    "report": "Macro-F1 par langue sur la partition entière, puis séparément sur les familles nouvelles (meta.novel)",
+    "unit": "incident (traductions et paraphrases regroupées)"
+  },
+  "seed": 20261216,
+  "source": {
+    "license": "Données fictives générées par le projet ; aucune donnée réelle",
+    "name": "Corpus synthétique SingularAI, taxonomie itsm_v2",
+    "taxonomy": "data/taxonomies/itsm_v2.yaml"
+  },
+  "spec": "configs/datasets/itsm_v2.yaml",
+  "spec_sha256": "99c977d5d5fdcd340d481744148e2a4c4aa28c2052b5ba6df4488c0e616460ba",
+  "split_ids_sha256": {
+    "test": "3225971ab6b3fbd0d031605feb896f05bf8f244606abea58b2fc43adf43ba4f2",
+    "train": "3be01dc82468a2a8081bb2296fbd57214deec31d67845aef371673753f52d851",
+    "validation": "82949b9be0ce9e60a415cdbbcc0d00b2127f39c42710cae318966ff1b70482fa"
+  },
+  "splits": {
+    "test": {
+      "by_label": {
+        "access": 96,
+        "hardware": 96,
+        "messaging": 96,
+        "network": 96,
+        "security": 76,
+        "software": 96
+      },
+      "groups": 139,
+      "total": 556
+    },
+    "train": {
+      "by_label": {
+        "access": 144,
+        "hardware": 144,
+        "messaging": 144,
+        "network": 144,
+        "security": 88,
+        "software": 144
+      },
+      "groups": 202,
+      "total": 808
+    },
+    "validation": {
+      "by_label": {
+        "access": 96,
+        "hardware": 96,
+        "messaging": 96,
+        "network": 96,
+        "security": 76,
+        "software": 96
+      },
+      "groups": 139,
+      "total": 556
+    }
+  },
+  "subsets": {
+    "search_train": {
+      "from": "train",
+      "per_class": null,
+      "total": 808
+    },
+    "search_validation": {
+      "from": "validation",
+      "per_class": null,
+      "total": 556
+    }
+  },
+  "task": "Affecter un ticket (titre + description, français ou anglais) à un groupe de support",
+  "taxonomy_sha256": "84d091bf64b41709bc86a777e1f631b57c991cb8bab7423c3f8b7c16ebc7ab06"
+}
