@@ -1,0 +1,27 @@
+# Contrat métier de la première expérience (README, « Première expérience »).
+# Les seuils illustrent une demande métier ; aucun résultat n'est établi.
+task: itsm_assignment
+languages: [fr, en]
+target: raspberry_pi_5
+offline: true
+batch_size: 1
+constraints:
+  # Suffixes : _lt (<), _le (<=), _gt (>), _ge (>=). Les seuils stricts excluent la valeur égale.
+  # « per_language » : la contrainte s'applique séparément à chaque langue listée ci-dessus.
+  macro_f1_per_language_gt: 0.95
+  peak_process_memory_mb_lt: 100
+  latency_p95_ms_lt: 50
+objective: minimize_deployed_bytes
+
+# Paramètres du benchmark local (non contractuels).
+dataset:
+  taxonomy: data/taxonomies/itsm_v1.yaml
+  seed: 20261216
+  incidents_per_family: 6
+  variants_per_language: 2
+  split: {train: 0.6, validation: 0.2, test: 0.2}
+candidates: [tfidf_logreg, tfidf_mlp]
+training_seeds: [0, 1, 2]
+measurement:
+  warmup_requests: 20
+  timed_requests: 300

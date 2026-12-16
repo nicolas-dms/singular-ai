@@ -1,0 +1,11 @@
+# Profil matériel de la cible. À compléter lors des premières mesures physiques.
+id: raspberry_pi_5
+cpu: Broadcom BCM2712, 4x Cortex-A76 @ 2.4 GHz
+architecture: aarch64
+ram_gb: null          # 4 ou 8 selon la carte utilisée : à renseigner
+accelerator: none
+os: null              # à renseigner (ex. Raspberry Pi OS 64 bits, version exacte)
+detect:
+  device_tree_model_contains: "Raspberry Pi 5"
+energy:
+  instrument: null    # wattmètre USB-C ou autre : périmètre à documenter

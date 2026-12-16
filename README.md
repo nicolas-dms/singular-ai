@@ -78,6 +78,33 @@ Les références distantes figurent dans une comparaison séparée pour tout con
 
 Pour évaluer la rentabilité d’un modèle spécialisé, diviser son surcoût fixe par l’économie variable par ticket, à qualité acceptable et sur une même période. Si l’économie unitaire est nulle ou négative, augmenter le volume ne permettra pas d’amortir ce surcoût.
 
+## Démarrage rapide
+
+Une seule commande reproduit le premier benchmark depuis un environnement vierge (Python ≥ 3.10) :
+
+```bash
+./scripts/reproduce.sh          # Linux, macOS, Raspberry Pi OS
+```
+
+```powershell
+.\scripts\reproduce.ps1         # Windows PowerShell
+```
+
+Le script crée `.venv`, installe le paquet, lance les tests puis `singularai run configs/itsm_pi5.yaml`.
+Il génère le corpus synthétique (`data/generated/`, manifeste dans `data/manifests/`), entraîne
+`tfidf_logreg` et `tfidf_mlp`, mesure chaque candidat dans un processus séparé et écrit dans
+`runs/<horodatage>_itsm_assignment/` :
+
+| Fichier | Contenu |
+|---|---|
+| `measurements/<candidat>.json` | Qualité par langue et par graine, latence, mémoire, taille, environnement |
+| `predictions/<candidat>.jsonl` | Prédictions sur la partition de test |
+| `selection.json` | Statut de chaque contrainte, candidat retenu, frontière de Pareto |
+| `report.md` | Rapport comparatif répondant aux trois questions ci-dessus |
+
+`singularai check-contract configs/itsm_pi5.yaml` affiche les contraintes déduites d'un contrat.
+Hors Raspberry Pi 5, le rapport se déclare « essai de protocole » et ne valide pas le contrat.
+
 ## Architecture envisagée
 
 Le cœur Python doit permettre de rejouer le premier benchmark localement sans abonnement cloud. Les expériences plus lourdes pourront réutiliser les mêmes contrats et le même format de résultats sur Azure.
@@ -110,11 +137,11 @@ Les extensions ITSM couvriront ensuite la détection d’intention, l’extracti
 
 ## Premier jalon de développement
 
-- [ ] Définir le schéma du contrat et créer un petit corpus synthétique bilingue avec ses partitions.
-- [ ] Entraîner la référence TF-IDF et un petit réseau sur les mêmes données.
-- [ ] Produire un fichier de mesures par candidat et un rapport Markdown comparatif.
-- [ ] Tester le sélecteur avec un candidat conforme, une valeur exactement au seuil strict, une mesure absente et un ensemble sans solution admissible.
-- [ ] Documenter une commande unique permettant de reproduire le benchmark depuis un environnement vierge.
+- [x] Définir le schéma du contrat et créer un petit corpus synthétique bilingue avec ses partitions.
+- [x] Entraîner la référence TF-IDF et un petit réseau sur les mêmes données.
+- [x] Produire un fichier de mesures par candidat et un rapport Markdown comparatif.
+- [x] Tester le sélecteur avec un candidat conforme, une valeur exactement au seuil strict, une mesure absente et un ensemble sans solution admissible.
+- [x] Documenter une commande unique permettant de reproduire le benchmark depuis un environnement vierge.
 
 **Critère de réussite du jalon** — un contributeur peut relancer les deux modèles, retrouver les partitions utilisées et expliquer la décision du sélecteur à partir des mesures. Le jalon reste valide si aucun modèle ne satisfait le contrat.
 
