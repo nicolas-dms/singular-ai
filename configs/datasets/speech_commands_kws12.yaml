@@ -1,0 +1,33 @@
+# Benchmark audio : reconnaissance de mots-clés à 12 classes (Speech Commands v0.02).
+# Préparation : singularai prepare-data speech_commands_kws12  (≈ 2,5 Go à télécharger une fois)
+id: speech_commands_kws12
+modality: audio
+task: Reconnaître un mot-clé parmi 10 dans un clip d'une seconde, ou « silence », ou « inconnu »
+seed: 20261216
+source:
+  name: Speech Commands v0.02
+  citation: "Warden, P. (2018). Speech Commands: A Dataset for Limited-Vocabulary Speech Recognition. arXiv:1804.03209"
+  license: CC BY 4.0 (fichier LICENSE des archives, vérifié le 2026-12-16)
+  redistribution: "Autorisée avec attribution ; le dépôt ne redistribue rien, la préparation télécharge les archives officielles."
+  archives:
+    main:
+      url: https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_v0.02.tar.gz
+      sha256: af14739ee7dc311471de98f5f9d2c9191b18aedfe957f4a6ff791c709868ff58
+    test:
+      url: https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_test_set_v0.02.tar.gz
+      sha256: cc2a00c1147c2254e9be3fa0f779d8c17421dc349b86366567a8edfa9acd51df
+# Entre guillemets : YAML lirait yes, no, on, off comme des booléens.
+keywords: ["yes", "no", "up", "down", "left", "right", "on", "off", "stop", "go"]
+partition:
+  unit: locuteur (identifiant avant « _nohash_ »)
+  train_validation: listes officielles validation_list.txt et testing_list.txt (clips de testing_list écartés)
+  test: archive de test officielle à 12 classes
+balance:
+  unknown_per_keyword_mean: 1.0   # « inconnu » ramené à l'effectif moyen d'un mot-clé
+  silence_per_keyword_mean: 1.0   # idem pour « silence »
+  noise_time_split: 0.8           # début de chaque bruit de fond → train, fin → validation
+features: {sample_rate: 16000, clip_seconds: 1.0, n_mels: 40, win_ms: 25, hop_ms: 10, n_fft: 512, fmin: 20.0, fmax: 7600.0}
+# Sous-ensembles équilibrés pour la recherche d'architecture (évaluer vite beaucoup de candidats).
+search_subsets:
+  search_train: {per_class: 400}
+  search_validation: {per_class: 150}

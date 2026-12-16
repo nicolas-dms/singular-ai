@@ -1,0 +1,262 @@
+{
+  "files_sha256": {
+    "subsets.json": "6fefe19696ddaa5768d951aa57984072bdf0284a294d385c438089297a3fab35",
+    "test.meta.jsonl": "a78939d07c4330c65195ee85f3b13de92f7cf7842df3aa7cf173ed367a2a29a2",
+    "test.x.npy": "4e95f0ddad08bd1714aa950f79b52eda87f49a25fdad6e9f9f06c4d4282f2cfd",
+    "test.y.npy": "30bf7295afcebc331d443697f3680e0e3cd14b6470f5d145474a8710a1f7bd02",
+    "train.meta.jsonl": "2d3c20b7ae92c3e9911452a2e628e96e20babc7e23da3c2dc69252605096b3c5",
+    "train.x.npy": "43600d9167d2f399a16bd0a56ae30d4d804d2ddf8f5726a728b9603b78d9c25c",
+    "train.y.npy": "bae383d7c35cfef30ed0a6b56c3dc3db6db71284ae818dfee88a46cdfd417403",
+    "validation.meta.jsonl": "9823e943717c8ee2a99ba3ef704bc760655ff558d0a50f00a406254a1d6e57bc",
+    "validation.x.npy": "94a96c91e53229db4e7ceea0d57ddf0558251b4d3f6e025efe3603b3abb99c64",
+    "validation.y.npy": "30bf7295afcebc331d443697f3680e0e3cd14b6470f5d145474a8710a1f7bd02"
+  },
+  "id": "docimg_v1",
+  "id_overlap_between_splits": {
+    "train/test": 0,
+    "train/validation": 0,
+    "validation/test": 0
+  },
+  "image": {
+    "dtype": "uint8",
+    "layout": "(exemples, hauteur, largeur), 255 = blanc",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "labels": [
+    "facture",
+    "bon_de_commande",
+    "releve_bancaire",
+    "ticket_de_caisse",
+    "courrier",
+    "note_interne",
+    "formulaire",
+    "cv"
+  ],
+  "layout_families": {
+    "bon_de_commande": {
+      "test": [
+        0,
+        5
+      ],
+      "train": [
+        1,
+        2,
+        4,
+        7,
+        8,
+        9
+      ],
+      "validation": [
+        3,
+        6
+      ]
+    },
+    "courrier": {
+      "test": [
+        4,
+        7
+      ],
+      "train": [
+        0,
+        1,
+        5,
+        6,
+        8,
+        9
+      ],
+      "validation": [
+        2,
+        3
+      ]
+    },
+    "cv": {
+      "test": [
+        6,
+        9
+      ],
+      "train": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        8
+      ],
+      "validation": [
+        4,
+        5
+      ]
+    },
+    "facture": {
+      "test": [
+        2,
+        7
+      ],
+      "train": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        9
+      ],
+      "validation": [
+        6,
+        8
+      ]
+    },
+    "formulaire": {
+      "test": [
+        3,
+        5
+      ],
+      "train": [
+        0,
+        1,
+        2,
+        4,
+        7,
+        9
+      ],
+      "validation": [
+        6,
+        8
+      ]
+    },
+    "note_interne": {
+      "test": [
+        3,
+        5
+      ],
+      "train": [
+        0,
+        1,
+        4,
+        7,
+        8,
+        9
+      ],
+      "validation": [
+        2,
+        6
+      ]
+    },
+    "releve_bancaire": {
+      "test": [
+        4,
+        5
+      ],
+      "train": [
+        0,
+        2,
+        3,
+        6,
+        7,
+        8
+      ],
+      "validation": [
+        1,
+        9
+      ]
+    },
+    "ticket_de_caisse": {
+      "test": [
+        2,
+        7
+      ],
+      "train": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        9
+      ],
+      "validation": [
+        4,
+        8
+      ]
+    }
+  },
+  "modality": "vision",
+  "partition": {
+    "unit": "famille de mise en page (classe/famille)"
+  },
+  "renderer": {
+    "note": "Le rendu des polices dépend de la version de Pillow : les empreintes des images peuvent varier d'une version à l'autre ; la partition (split_ids_sha256) non.",
+    "pillow": "13.0.0"
+  },
+  "seed": 20261216,
+  "source": {
+    "license": "Pages fictives générées par le projet ; aucune donnée réelle",
+    "name": "Générateur de pages SingularAI docimg_v1",
+    "why_not_public": "RVL-CDIP et Tobacco-3482 n'ont pas de licence explicite et contiennent des données personnelles réelles (archives du tabac) ; droits de diffusion non établis."
+  },
+  "spec": "configs/datasets/docimg_v1.yaml",
+  "spec_sha256": "f52c19f24e2dbf25b76b35c6cdb9c98dc2fd4c294211cc6a6d78438183ed5f45",
+  "split_ids_sha256": {
+    "test": "508fc078e3a2828ff9a9742a81d8ad1bb6d01984618cc0c6d8ea5af867d28160",
+    "train": "89973abbf62113e06b4ade25c0e8a62e4acafac6dbdd6fd971158550a6041795",
+    "validation": "e27851ee71e08d7274ab2202d4dda4beefaf6ed4a3d73aebffcfa5996cbd9347"
+  },
+  "splits": {
+    "test": {
+      "by_label": {
+        "bon_de_commande": 240,
+        "courrier": 240,
+        "cv": 240,
+        "facture": 240,
+        "formulaire": 240,
+        "note_interne": 240,
+        "releve_bancaire": 240,
+        "ticket_de_caisse": 240
+      },
+      "groups": 16,
+      "total": 1920
+    },
+    "train": {
+      "by_label": {
+        "bon_de_commande": 720,
+        "courrier": 720,
+        "cv": 720,
+        "facture": 720,
+        "formulaire": 720,
+        "note_interne": 720,
+        "releve_bancaire": 720,
+        "ticket_de_caisse": 720
+      },
+      "groups": 48,
+      "total": 5760
+    },
+    "validation": {
+      "by_label": {
+        "bon_de_commande": 240,
+        "courrier": 240,
+        "cv": 240,
+        "facture": 240,
+        "formulaire": 240,
+        "note_interne": 240,
+        "releve_bancaire": 240,
+        "ticket_de_caisse": 240
+      },
+      "groups": 16,
+      "total": 1920
+    }
+  },
+  "subsets": {
+    "search_train": {
+      "from": "train",
+      "per_class": 300,
+      "total": 2400
+    },
+    "search_validation": {
+      "from": "validation",
+      "per_class": 120,
+      "total": 960
+    }
+  },
+  "task": "Reconnaître le type d'un document numérisé parmi 8 classes proches deux à deux"
+}

@@ -1,0 +1,169 @@
+{
+  "archives_sha256": {
+    "main": "af14739ee7dc311471de98f5f9d2c9191b18aedfe957f4a6ff791c709868ff58",
+    "test": "cc2a00c1147c2254e9be3fa0f779d8c17421dc349b86366567a8edfa9acd51df"
+  },
+  "features": {
+    "clip_seconds": 1.0,
+    "dtype": "float16",
+    "fmax": 7600.0,
+    "fmin": 20.0,
+    "hop_ms": 10,
+    "layout": "(exemples, trames, bandes mel), log(mel + 1e-6)",
+    "n_fft": 512,
+    "n_mels": 40,
+    "sample_rate": 16000,
+    "shape": [
+      98,
+      40
+    ],
+    "win_ms": 25
+  },
+  "files_sha256": {
+    "subsets.json": "cfe2964b88b48c0063bd535cc9d049c1666ee074c66d4a0b74cdbb6f0d68c9ba",
+    "test.meta.jsonl": "cfe997c54d72801fb792bcb4ccf5ef97b1619f7007e11d3fc8e205662404116f",
+    "test.x.npy": "e61c0d42bd202209b599e51de6f10ef52aeb06a7e260d8a21ca740ad2b1cdbed",
+    "test.y.npy": "dee48f0df69b85fcb721a4efc0a8a89b6ecbe032f450d7e85977f1b320175e8a",
+    "train.meta.jsonl": "1239d5e2e129b0b6c7213285e38f7c44a4ce47981627fd79cdb9e926f2ff4258",
+    "train.x.npy": "427f2c4debc9e74848acc51e90dac64ead9f5fcdafdcf01d7f17c733eaea2dad",
+    "train.y.npy": "1e99d3b5cb40388220ab807b276ce1d9769badf6310b20b63e33750a959419c7",
+    "validation.meta.jsonl": "4dd764cb2211bc997c0961465157297982c116f5c976f1509958fd34d87af1cc",
+    "validation.x.npy": "52b2483dd25a5eb76606ce0988a628cdc4a80ca1cfe64dd6cb6ff0d3ce615869",
+    "validation.y.npy": "5c120418e5639d28afe0fd1959e458888366bff145ac9f1dbdca7cae395676b9"
+  },
+  "id": "speech_commands_kws12",
+  "id_overlap_between_splits": {
+    "train/test": 0,
+    "train/validation": 0,
+    "validation/test": 0
+  },
+  "labels": [
+    "yes",
+    "no",
+    "up",
+    "down",
+    "left",
+    "right",
+    "on",
+    "off",
+    "stop",
+    "go",
+    "_silence_",
+    "_unknown_"
+  ],
+  "modality": "audio",
+  "partition": {
+    "test": "archive de test officielle à 12 classes",
+    "train_validation": "listes officielles validation_list.txt et testing_list.txt (clips de testing_list écartés)",
+    "unit": "locuteur (identifiant avant « _nohash_ »)"
+  },
+  "seed": 20261216,
+  "selection": {
+    "train": {
+      "keyword_mean_per_class": 3077,
+      "silence_generated": 3077,
+      "unknown_available": 54074,
+      "unknown_kept": 3077
+    },
+    "validation": {
+      "keyword_mean_per_class": 370,
+      "silence_generated": 370,
+      "unknown_available": 6278,
+      "unknown_kept": 370
+    }
+  },
+  "silence_meta_id": "fichier_de_bruit@échantillon_de_début@gain",
+  "source": {
+    "archives": {
+      "main": {
+        "sha256": "af14739ee7dc311471de98f5f9d2c9191b18aedfe957f4a6ff791c709868ff58",
+        "url": "https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_v0.02.tar.gz"
+      },
+      "test": {
+        "sha256": "cc2a00c1147c2254e9be3fa0f779d8c17421dc349b86366567a8edfa9acd51df",
+        "url": "https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_test_set_v0.02.tar.gz"
+      }
+    },
+    "citation": "Warden, P. (2018). Speech Commands: A Dataset for Limited-Vocabulary Speech Recognition. arXiv:1804.03209",
+    "license": "CC BY 4.0 (fichier LICENSE des archives, vérifié le 2026-12-16)",
+    "name": "Speech Commands v0.02",
+    "redistribution": "Autorisée avec attribution ; le dépôt ne redistribue rien, la préparation télécharge les archives officielles."
+  },
+  "speaker_overlap_train_test": 0,
+  "spec": "configs/datasets/speech_commands_kws12.yaml",
+  "spec_sha256": "e60402dd9820d5ce2b0d9c62b9a6ac8dbc0adf6f56586aaa26a9200cc461be4f",
+  "split_ids_sha256": {
+    "test": "8c77910a57bfb61e8af7986b95b92db99b4b66c76c7a20e61cf93e80ec15cb24",
+    "train": "16fc0c2352e065f4942709b14abfe28f646361c7bad913f1f3eda1b349c8d204",
+    "validation": "5c59f446a1c5f792ca1f8b4a17d3a65de8a04a245ff1447376df13586253946c"
+  },
+  "splits": {
+    "test": {
+      "by_label": {
+        "_silence_": 408,
+        "_unknown_": 408,
+        "down": 406,
+        "go": 402,
+        "left": 412,
+        "no": 405,
+        "off": 402,
+        "on": 396,
+        "right": 396,
+        "stop": 411,
+        "up": 425,
+        "yes": 419
+      },
+      "groups": 1029,
+      "total": 4890
+    },
+    "train": {
+      "by_label": {
+        "_silence_": 3077,
+        "_unknown_": 3077,
+        "down": 3134,
+        "go": 3106,
+        "left": 3037,
+        "no": 3130,
+        "off": 2970,
+        "on": 3086,
+        "right": 3019,
+        "stop": 3111,
+        "up": 2948,
+        "yes": 3228
+      },
+      "groups": 2028,
+      "total": 36923
+    },
+    "validation": {
+      "by_label": {
+        "_silence_": 370,
+        "_unknown_": 370,
+        "down": 377,
+        "go": 372,
+        "left": 352,
+        "no": 406,
+        "off": 373,
+        "on": 363,
+        "right": 363,
+        "stop": 350,
+        "up": 350,
+        "yes": 397
+      },
+      "groups": 255,
+      "total": 4443
+    }
+  },
+  "subsets": {
+    "search_train": {
+      "from": "train",
+      "per_class": 400,
+      "total": 4800
+    },
+    "search_validation": {
+      "from": "validation",
+      "per_class": 150,
+      "total": 1800
+    }
+  },
+  "task": "Reconnaître un mot-clé parmi 10 dans un clip d'une seconde, ou « silence », ou « inconnu »"
+}

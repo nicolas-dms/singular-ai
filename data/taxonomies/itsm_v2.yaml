@@ -1,0 +1,148 @@
+# Taxonomie durcie des groupes de support (fictive), version 2.
+#
+# Différences avec itsm_v1, qui donnait Macro-F1 = 1,00 parce que les mêmes gabarits
+# se retrouvaient dans toutes les partitions :
+# - partition mixte : une famille de scénarios entière par groupe est réservée à la validation,
+#   une autre au test (scénarios jamais vus) ; les autres familles se répartissent par incident ;
+# - plus de familles par groupe, dont des cas ambigus qui empruntent le vocabulaire d'un
+#   autre groupe (indiqués en commentaire) ;
+# - phrases parasites communes à tous les groupes, fautes de frappe, accents omis,
+#   minuscules, mots anglais dans les tickets français (voir « hardening »).
+version: itsm_v2
+partition_unit: family
+# Par groupe : une famille entière réservée à la validation, une au test (scénarios jamais vus).
+novel_families_per_split: {validation: 1, test: 1}
+groups:
+  network:
+    label: Réseau et connectivité
+    families:
+      - fr: ["Pas d'accès à internet depuis {site}", "Plus de connexion internet au {site}", "Internet coupé pour tout le {site}"]
+        en: ["No internet access from {site}", "Internet is down at the {site}", "Lost internet connection across {site}"]
+      - fr: ["Le VPN se déconnecte toutes les cinq minutes", "Coupures VPN à répétition en télétravail", "Le tunnel VPN tombe dès que je lance {app}"]
+        en: ["VPN disconnects every five minutes", "Repeated VPN drops while working from home", "The VPN tunnel drops as soon as I start {app}"]
+      - fr: ["Réseau très lent pour ouvrir {app}", "Débit catastrophique vers les serveurs depuis {site}", "Les pages mettent une minute à charger au {site}"]
+        en: ["Network very slow when opening {app}", "Terrible throughput to the servers from {site}", "Pages take a minute to load at the {site}"]
+      - fr: ["Le wifi invité ne fonctionne pas en salle de réunion", "Borne wifi qui clignote au {site}", "Le réseau sans fil disparaît au deuxième étage"]
+        en: ["Guest wifi does not work in the meeting room", "Wifi access point blinking at the {site}", "The wireless network vanishes on the second floor"]
+      - fr: ["La prise réseau de mon bureau est morte", "Câble branché mais aucune connexion filaire", "Port ethernet inactif sur le poste du {site}"]
+        en: ["The network socket in my office is dead", "Cable plugged in but no wired connection", "Ethernet port inactive on the desk at the {site}"]
+      - fr: ["Impossible de résoudre les noms de serveurs internes", "Les adresses intranet ne répondent plus, erreur DNS", "Le site intranet est introuvable mais l'adresse IP marche"]
+        en: ["Cannot resolve internal server names", "Intranet addresses stopped responding, DNS error", "Intranet site not found but the IP address works"]
+      # Ambiguïté volontaire : parle d'imprimante et d'application mais relève du réseau.
+      - fr: ["Les postes du {site} ne voient plus l'imprimante ni {app}, le switch semble éteint", "Tout l'étage a perdu le réseau, l'imprimante et {app} sont injoignables"]
+        en: ["Computers at the {site} can no longer reach the printer or {app}, the switch looks off", "The whole floor lost the network, the printer and {app} are unreachable"]
+  access:
+    label: Accès et identités
+    families:
+      - fr: ["Mon mot de passe a expiré et je ne peux plus me connecter", "Mot de passe expiré, session refusée", "On me demande de changer mon mot de passe mais ça échoue"]
+        en: ["My password expired and I can no longer log in", "Password expired, sign-in refused", "I am asked to change my password but it fails"]
+      - fr: ["Demande d'accès au dossier partagé {share}", "Il me faut les droits en écriture sur {share}", "Merci de m'ouvrir le répertoire {share}"]
+        en: ["Requesting access to shared folder {share}", "I need write permissions on {share}", "Please grant me the {share} directory"]
+      - fr: ["Le code de double authentification n'arrive pas", "Nouveau téléphone, je dois réinitialiser l'authentification forte", "L'application d'authentification ne valide plus mes codes"]
+        en: ["The two-factor code never arrives", "New phone, I need to reset multi-factor authentication", "The authenticator app no longer accepts my codes"]
+      - fr: ["Compte bloqué après trop de tentatives", "Mon identifiant est verrouillé depuis ce matin", "Accès refusé, le compte serait désactivé"]
+        en: ["Account locked after too many attempts", "My user ID has been locked since this morning", "Access denied, the account appears disabled"]
+      - fr: ["Création de compte pour un nouvel arrivant au service {team}", "Un stagiaire arrive lundi, il lui faut un identifiant", "Ouvrir les accès d'une nouvelle recrue"]
+        en: ["Create an account for a new starter in the {team} team", "An intern starts on Monday and needs a login", "Set up access for a new hire"]
+      - fr: ["Je n'ai plus les droits sur le module achats de {app}", "Rôle manquant dans {app} depuis ma mutation", "Ajouter le profil validateur dans {app}"]
+        en: ["I lost my rights on the purchasing module of {app}", "Role missing in {app} since my transfer", "Add the approver profile in {app}"]
+      # Ambiguïté volontaire : mentionne le VPN et le wifi mais relève des identités.
+      - fr: ["Mot de passe VPN refusé alors qu'il est correct", "Identifiants refusés à la connexion VPN", "Le wifi d'entreprise rejette mon login"]
+        en: ["VPN password rejected although it is correct", "Credentials refused when logging in to the VPN", "The corporate wifi rejects my login"]
+  hardware:
+    label: Matériel et postes de travail
+    families:
+      - fr: ["L'écran de mon {device} reste noir", "Mon {device} ne s'allume plus", "Aucune image sur le {device} au démarrage"]
+        en: ["The screen of my {device} stays black", "My {device} will not turn on", "No picture on the {device} at startup"]
+      - fr: ["L'imprimante du {site} bourre à chaque impression", "Bourrage papier permanent au {site}", "L'imprimante affiche une erreur de toner"]
+        en: ["The printer at {site} jams on every print", "Constant paper jam at the {site}", "The printer shows a toner error"]
+      - fr: ["Batterie du {device} qui gonfle", "Le {device} chauffe énormément", "Le ventilateur du {device} fait un bruit infernal"]
+        en: ["Battery of the {device} is swelling", "The {device} is overheating badly", "The {device} fan is making a terrible noise"]
+      - fr: ["Le clavier du {device} ne répond plus", "Plusieurs touches ne fonctionnent pas", "La souris saute et le pavé tactile est mort"]
+        en: ["The {device} keyboard is unresponsive", "Several keys do not work", "The mouse jumps and the touchpad is dead"]
+      - fr: ["Demande d'un second écran", "Il me faut une station d'accueil pour mon {device}", "Besoin d'un casque avec micro"]
+        en: ["Request for a second monitor", "I need a docking station for my {device}", "Need a headset with a microphone"]
+      - fr: ["Écran fissuré après une chute", "Le {device} est tombé, la charnière est cassée", "Café renversé sur le {device}"]
+        en: ["Cracked screen after a fall", "The {device} was dropped and the hinge is broken", "Coffee spilled on the {device}"]
+      # Ambiguïté volontaire : parle de Teams et de son mais relève du matériel.
+      - fr: ["Le micro intégré du {device} ne capte rien en réunion Teams", "Le haut-parleur du {device} grésille pendant les appels"]
+        en: ["The built-in mic of the {device} picks up nothing in Teams meetings", "The {device} speaker crackles during calls"]
+  software:
+    label: Applications métier
+    families:
+      - fr: ["{app} plante au démarrage", "{app} se ferme sans message d'erreur", "{app} se fige puis crashe"]
+        en: ["{app} crashes on startup", "{app} closes without any error message", "{app} freezes and then crashes"]
+      - fr: ["Besoin d'installer {app} sur mon poste", "Merci d'ajouter une licence {app}", "Installation de {app} demandée par mon manager"]
+        en: ["I need {app} installed on my computer", "Please add a {app} license", "My manager asked for {app} to be installed"]
+      - fr: ["Export PDF impossible dans {app}", "Les rapports de {app} affichent des chiffres faux", "Le tableau de bord de {app} est vide"]
+        en: ["Cannot export to PDF in {app}", "Reports in {app} show wrong figures", "The {app} dashboard is empty"]
+      - fr: ["Message d'erreur de base de données dans {app}", "{app} indique que la transaction a échoué", "Erreur 500 en enregistrant une commande dans {app}"]
+        en: ["Database error message in {app}", "{app} says the transaction failed", "Error 500 when saving an order in {app}"]
+      - fr: ["La mise à jour de {app} a cassé les macros", "Depuis la nouvelle version, {app} n'ouvre plus mes fichiers", "Les modèles ont disparu après la mise à jour de {app}"]
+        en: ["The {app} update broke the macros", "Since the new version, {app} no longer opens my files", "Templates disappeared after the {app} update"]
+      - fr: ["Le champ date de {app} refuse le format français", "Les accents s'affichent mal dans {app}", "Impossible de saisir un montant négatif dans {app}"]
+        en: ["The date field in {app} rejects the French format", "Accented characters display wrongly in {app}", "Cannot enter a negative amount in {app}"]
+      # Ambiguïté volontaire : parle de mot de passe mais relève de l'application.
+      - fr: ["{app} redemande le mot de passe à chaque écran puis plante", "Le module de connexion de {app} boucle après la mise à jour"]
+        en: ["{app} asks for the password on every screen and then crashes", "The {app} login module loops after the update"]
+  messaging:
+    label: Messagerie et collaboration
+    families:
+      - fr: ["Je ne reçois plus d'e-mails externes", "Les mails de nos clients n'arrivent plus", "Messages externes rejetés par le serveur"]
+        en: ["I no longer receive external emails", "Emails from our customers no longer arrive", "External messages rejected by the server"]
+      - fr: ["Ma boîte aux lettres est pleine", "Quota de messagerie atteint", "Impossible d'envoyer, boîte saturée"]
+        en: ["My mailbox is full", "Mailbox quota reached", "Cannot send, mailbox is saturated"]
+      - fr: ["Impossible de rejoindre la réunion Teams", "Le lien de visio ne s'ouvre pas", "Teams reste bloqué sur l'écran de chargement"]
+        en: ["Cannot join the Teams meeting", "The video call link does not open", "Teams is stuck on the loading screen"]
+      - fr: ["Créer une liste de diffusion pour l'équipe {team}", "Ajouter un collègue à la boîte partagée {team}", "Retirer un ancien salarié de la liste {team}"]
+        en: ["Create a mailing list for the {team} team", "Add a colleague to the {team} shared mailbox", "Remove a former employee from the {team} list"]
+      - fr: ["Mon calendrier ne se synchronise plus sur le téléphone", "Les invitations n'apparaissent pas dans l'agenda", "Agenda partagé de l'équipe {team} invisible"]
+        en: ["My calendar no longer syncs to my phone", "Invitations do not show up in the calendar", "The {team} team shared calendar is not visible"]
+      - fr: ["Configurer une réponse automatique d'absence", "Mettre en place un transfert de mes mails pendant mes congés", "Ma signature de mail a disparu"]
+        en: ["Set up an out-of-office reply", "Forward my emails while I am on leave", "My email signature disappeared"]
+      # Ambiguïté volontaire : parle de réseau et de lenteur mais relève de la messagerie.
+      - fr: ["Outlook est très lent alors que le reste du réseau va bien", "Les pièces jointes mettent des heures à partir, le réseau n'y est pour rien"]
+        en: ["Outlook is very slow while the rest of the network is fine", "Attachments take hours to send, the network is not the cause"]
+  security:
+    label: Sécurité (classe rare)
+    rare: true
+    families:
+      - fr: ["J'ai cliqué sur un lien suspect dans un e-mail", "Message d'hameçonnage reçu se faisant passer pour la direction", "Faux mail de la banque avec une pièce jointe"]
+        en: ["I clicked a suspicious link in an email", "Received a phishing message impersonating management", "Fake bank email with an attachment"]
+      - fr: ["L'antivirus signale une menace sur mon {device}", "Alerte de logiciel malveillant sur le {device}", "Le {device} affiche des fenêtres publicitaires sans arrêt"]
+        en: ["Antivirus reports a threat on my {device}", "Malware alert on the {device}", "The {device} keeps showing pop-up ads"]
+      - fr: ["Fichiers renommés de façon étrange, possible rançongiciel", "Mes documents sont chiffrés et une rançon est demandée", "Les fichiers de {share} ont tous une extension inconnue"]
+        en: ["Files strangely renamed, possible ransomware", "My documents are encrypted and a ransom is demanded", "All files on {share} have an unknown extension"]
+      - fr: ["J'ai perdu mon {device} professionnel dans le train", "Vol de mon {device} dans la voiture", "Clé USB avec des données clients égarée"]
+        en: ["I lost my work {device} on the train", "My {device} was stolen from the car", "Lost a USB stick holding customer data"]
+      # Ambiguïté volontaire : ressemble à un problème d'accès mais relève de la sécurité.
+      - fr: ["Quelqu'un s'est connecté à mon compte depuis l'étranger", "Alerte de connexion inconnue sur mon compte, ce n'était pas moi"]
+        en: ["Someone signed in to my account from abroad", "Unknown sign-in alert on my account, it was not me"]
+slots:
+  site: {fr: [siège, "site de Lyon", "bureau de Nantes", entrepôt, "agence de Lille", "site de Bordeaux"], en: [headquarters, "Lyon site", "Nantes office", warehouse, "Lille branch", "Bordeaux site"]}
+  app: {fr: [SAP, Excel, "l'ERP", "le CRM", "le logiciel de paie", Salesforce], en: [SAP, Excel, "the ERP", "the CRM", "the payroll software", Salesforce]}
+  share: {fr: [Finance, RH, Projets, Juridique], en: [Finance, HR, Projects, Legal]}
+  device: {fr: ["ordinateur portable", "PC fixe", tablette, "téléphone"], en: [laptop, desktop, tablet, phone]}
+  team: {fr: [ventes, achats, support, logistique], en: [sales, purchasing, support, logistics]}
+# Bruit de surface pour varier les formulations : préfixes et suffixes polis.
+noise:
+  fr: {prefix: ["", "Bonjour, ", "Urgent : ", "Bonjour l'équipe, ", "Salut, ", "Re: "], suffix: ["", " Merci.", " Merci d'avance.", " C'est bloquant.", " Cordialement.", " Bonne journée."]}
+  en: {prefix: ["", "Hello, ", "Urgent: ", "Hi team, ", "Hi, ", "Re: "], suffix: ["", " Thanks.", " Thanks in advance.", " This is blocking me.", " Regards.", " Have a nice day."]}
+# Durcissement appliqué par le générateur (probabilités par ticket ou par mot).
+hardening:
+  detail_probability: 0.6        # ajoute une deuxième formulation de la même famille dans la description
+  distractor_probability: 0.5    # ajoute une phrase parasite commune à tous les groupes
+  title_only_probability: 0.15   # description réduite au contexte : le titre porte seul l'information
+  lowercase_probability: 0.2
+  strip_accents_probability: 0.2 # français uniquement
+  typo_rate: 0.06                # probabilité par mot de plus de trois lettres
+  word_dropout: 0.25             # probabilité par mot d'être omis (style télégraphique)
+  context:
+    fr: ["Depuis ce matin.", "Plusieurs collègues sont concernés.", "Déjà redémarré, sans effet.", "Ça arrive depuis hier.", "C'est la deuxième fois cette semaine.", "Je suis au {site} aujourd'hui."]
+    en: ["Since this morning.", "Several colleagues are affected.", "Already restarted, no change.", "It has been happening since yesterday.", "Second time this week.", "I am at the {site} today."]
+  # Phrases sans valeur pour le classement, qui empruntent le vocabulaire de tous les groupes.
+  distractors:
+    fr: ["J'ai déjà vérifié le wifi et redémarré le PC.", "Je suis en télétravail avec le VPN.", "Mon manager est en copie de ce mail.", "Ticket ouvert depuis Teams faute de mieux.", "Le souci est apparu après la mise à jour Windows.", "Mon mot de passe a été changé la semaine dernière.", "J'ai une réunion client dans une heure.", "Le collègue de l'imprimante d'à côté a le même problème."]
+    en: ["I already checked the wifi and restarted the PC.", "I am working from home on the VPN.", "My manager is copied on this email.", "Ticket raised from Teams for lack of a better option.", "The issue started after the Windows update.", "My password was changed last week.", "I have a customer meeting in an hour.", "The colleague by the printer has the same problem."]
+  # Anglicismes courants insérés dans les tickets français.
+  franglais: {"e-mails": "mails", "réunion": "meeting", "ordinateur portable": "laptop", "mot de passe": "password", "bloquant": "bloquant ASAP"}

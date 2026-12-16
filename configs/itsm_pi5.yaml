@@ -15,9 +15,10 @@ objective: minimize_deployed_bytes
 
 # Paramètres du benchmark local (non contractuels).
 dataset:
-  taxonomy: data/taxonomies/itsm_v1.yaml
+  # itsm_v2 : corpus durci (itsm_v1 donnait Macro-F1 = 1,00, voir data/README.md).
+  taxonomy: data/taxonomies/itsm_v2.yaml
   seed: 20261216
-  incidents_per_family: 6
+  incidents_per_family: 12
   variants_per_language: 2
   split: {train: 0.6, validation: 0.2, test: 0.2}
 candidates: [tfidf_logreg, tfidf_mlp]
