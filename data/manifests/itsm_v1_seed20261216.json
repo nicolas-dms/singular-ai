@@ -1,0 +1,70 @@
+{
+  "files_sha256": {
+    "test": "d6545ebcbd8eb8c3b0530bdead1aae583a52c19c0cca24c0b58df5bb8eccc577",
+    "train": "d34cea2bcd1317a00898ce6a172cd96a63cc462192344f0803829274e37cf310",
+    "validation": "e27c31a1d3ef5ed767b0a41d530be144c6076d0da7a3a61e0cae388a23727b53"
+  },
+  "params": {
+    "incidents_per_family": 6,
+    "ratios": {
+      "test": 0.2,
+      "train": 0.6,
+      "validation": 0.2
+    },
+    "variants_per_language": 2
+  },
+  "partition_unit": "incident (traductions et paraphrases regroupées)",
+  "seed": 20261216,
+  "splits": {
+    "test": {
+      "by_label": {
+        "access": 20,
+        "hardware": 16,
+        "messaging": 16,
+        "network": 16,
+        "security": 8,
+        "software": 16
+      },
+      "by_language": {
+        "en": 46,
+        "fr": 46
+      },
+      "incidents": 23,
+      "total": 92
+    },
+    "train": {
+      "by_label": {
+        "access": 56,
+        "hardware": 40,
+        "messaging": 40,
+        "network": 40,
+        "security": 32,
+        "software": 40
+      },
+      "by_language": {
+        "en": 124,
+        "fr": 124
+      },
+      "incidents": 62,
+      "total": 248
+    },
+    "validation": {
+      "by_label": {
+        "access": 20,
+        "hardware": 16,
+        "messaging": 16,
+        "network": 16,
+        "security": 8,
+        "software": 16
+      },
+      "by_language": {
+        "en": 46,
+        "fr": 46
+      },
+      "incidents": 23,
+      "total": 92
+    }
+  },
+  "taxonomy": "data/taxonomies/itsm_v1.yaml",
+  "taxonomy_sha256": "99f220a4202be1089cf9390b348fea2b7d7f3cb3cf3e9179b32b6a3723f26654"
+}

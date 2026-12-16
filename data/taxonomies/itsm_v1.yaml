@@ -1,0 +1,71 @@
+# Taxonomie versionnée des groupes de support (fictive).
+# Chaque famille de scénarios décrit un même incident ; ses traductions et paraphrases
+# restent dans une seule partition. Emplacements entre accolades : voir « slots ».
+version: itsm_v1
+groups:
+  network:
+    label: Réseau et connectivité
+    families:
+      - fr: ["Pas d'accès à internet depuis {site}", "Le wifi ne fonctionne plus au {site}", "Connexion réseau coupée sur mon poste au {site}"]
+        en: ["No internet access from {site}", "Wifi stopped working at {site}", "Network connection dropped on my workstation at {site}"]
+      - fr: ["Le VPN se déconnecte toutes les cinq minutes", "Impossible de garder le VPN connecté en télétravail"]
+        en: ["VPN disconnects every five minutes", "Cannot keep the VPN connected while working from home"]
+      - fr: ["Réseau très lent pour ouvrir {app}", "Latence énorme vers les serveurs depuis {site}"]
+        en: ["Network very slow when opening {app}", "Huge latency to servers from {site}"]
+  access:
+    label: Accès et identités
+    families:
+      - fr: ["Mon mot de passe a expiré et je ne peux plus me connecter", "Compte verrouillé après plusieurs tentatives"]
+        en: ["My password expired and I can no longer log in", "Account locked after several attempts"]
+      - fr: ["Demande d'accès au dossier partagé {share}", "Il me faut les droits en écriture sur {share}"]
+        en: ["Requesting access to shared folder {share}", "I need write permissions on {share}"]
+      - fr: ["Le code de double authentification n'arrive pas", "Nouveau téléphone, je dois réinitialiser l'authentification forte"]
+        en: ["The two-factor code never arrives", "New phone, I need to reset multi-factor authentication"]
+      # Ambiguïté volontaire : mentionne le VPN mais relève des identités.
+      - fr: ["Mot de passe VPN refusé alors qu'il est correct", "Identifiants refusés à la connexion VPN"]
+        en: ["VPN password rejected although it is correct", "Credentials refused when logging in to the VPN"]
+  hardware:
+    label: Matériel et postes de travail
+    families:
+      - fr: ["L'écran de mon {device} reste noir", "Mon {device} ne s'allume plus"]
+        en: ["The screen of my {device} stays black", "My {device} will not turn on"]
+      - fr: ["L'imprimante du {site} bourre à chaque impression", "Imprimante hors ligne au {site}"]
+        en: ["The printer at {site} jams on every print", "Printer offline at {site}"]
+      - fr: ["Batterie du {device} qui gonfle", "Le clavier du {device} ne répond plus"]
+        en: ["Battery of the {device} is swelling", "The {device} keyboard is unresponsive"]
+  software:
+    label: Applications métier
+    families:
+      - fr: ["{app} plante au démarrage", "{app} se ferme sans message d'erreur"]
+        en: ["{app} crashes on startup", "{app} closes without any error message"]
+      - fr: ["Besoin d'installer {app} sur mon poste", "Merci d'ajouter une licence {app}"]
+        en: ["I need {app} installed on my computer", "Please add a {app} license"]
+      - fr: ["Export PDF impossible dans {app}", "Les rapports de {app} affichent des chiffres faux"]
+        en: ["Cannot export to PDF in {app}", "Reports in {app} show wrong figures"]
+  messaging:
+    label: Messagerie et collaboration
+    families:
+      - fr: ["Je ne reçois plus d'e-mails externes", "Ma boîte aux lettres est pleine"]
+        en: ["I no longer receive external emails", "My mailbox is full"]
+      - fr: ["Impossible de rejoindre la réunion Teams", "Pas de son pendant les visioconférences"]
+        en: ["Cannot join the Teams meeting", "No sound during video calls"]
+      - fr: ["Créer une liste de diffusion pour l'équipe {team}", "Ajouter un collègue à la boîte partagée {team}"]
+        en: ["Create a mailing list for the {team} team", "Add a colleague to the {team} shared mailbox"]
+  security:
+    label: Sécurité (classe rare)
+    rare: true
+    families:
+      - fr: ["J'ai cliqué sur un lien suspect dans un e-mail", "Message d'hameçonnage reçu se faisant passer pour la direction"]
+        en: ["I clicked a suspicious link in an email", "Received a phishing message impersonating management"]
+      - fr: ["L'antivirus signale une menace sur mon {device}", "Fichiers renommés de façon étrange, possible rançongiciel"]
+        en: ["Antivirus reports a threat on my {device}", "Files strangely renamed, possible ransomware"]
+slots:
+  site: {fr: [siège, "site de Lyon", "bureau de Nantes", entrepôt], en: [headquarters, "Lyon site", "Nantes office", warehouse]}
+  app: {fr: [SAP, Excel, "l'ERP", "le CRM"], en: [SAP, Excel, "the ERP", "the CRM"]}
+  share: {fr: [Finance, RH, Projets], en: [Finance, HR, Projects]}
+  device: {fr: ["ordinateur portable", "PC fixe", tablette], en: [laptop, desktop, tablet]}
+  team: {fr: [ventes, achats, support], en: [sales, purchasing, support]}
+# Bruit de surface pour varier les formulations : préfixes et suffixes polis.
+noise:
+  fr: {prefix: ["", "Bonjour, ", "Urgent : ", "Bonjour l'équipe, "], suffix: ["", " Merci.", " Merci d'avance.", " C'est bloquant."]}
+  en: {prefix: ["", "Hello, ", "Urgent: ", "Hi team, "], suffix: ["", " Thanks.", " Thanks in advance.", " This is blocking me."]}
