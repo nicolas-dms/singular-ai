@@ -1,0 +1,25 @@
+# Vérifie que GitHub Actions se connecte à Azure par OIDC (sans secret) après infra/bootstrap.ps1.
+# Lecture seule : affiche le compte et le groupe de ressources, ne crée rien.
+name: "Azure : test de connexion"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # jeton OIDC demandé à GitHub, échangé contre un jeton Azure
+  contents: read
+
+jobs:
+  login:
+    runs-on: ubuntu-latest
+    environment: azure-jobs
+    steps:
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Compte et groupe de ressources
+        run: |
+          az account show --query "{abonnement:name, tenant:tenantId, identite:user.name}" -o table
+          az group show --name "${{ vars.AZURE_RESOURCE_GROUP }}" --query "{nom:name, region:location, etat:properties.provisioningState}" -o table
